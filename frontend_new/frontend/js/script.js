@@ -5,7 +5,7 @@
 
 // Backend connection settings.
 // Add your actual backend URL when integrating.
-const API_BASE_URL = "http://127.0.0.1:5000/api";
+const API_BASE_URL = "https://teachmate-ai-backend-f2u4.onrender.com/api";
 
 // Connect the chatbot only for now.
 // Other tools will remain in demo mode until their APIs are ready.
