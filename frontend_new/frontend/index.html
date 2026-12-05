@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeachMate AI</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- SIGN IN -->
+<section id="loginPage" class="login-page">
+  <div class="login-visual">
+    <div class="visual-content">
+      <h1>✦ TeachMate AI</h1>
+      <h2 data-i18n="loginHeadline">Make Teaching Smarter and Easier</h2>
+      <p data-i18n="loginDescription">Your intelligent assistant for lesson planning, presentations and student assessments.</p>
+      <div class="visual-art">📚 🎓 ✨</div>
+    </div>
+  </div>
+
+  <div class="login-area">
+    <form id="loginForm" class="login-card">
+      <div class="brand-icon">✦</div>
+      <h1>TeachMate AI</h1>
+      <p data-i18n="loginSubtitle">Welcome to your teaching workspace</p>
+
+      <label data-i18n="email">Email Address</label>
+      <input id="email" type="email" required placeholder="Enter your email" data-i18n-placeholder="emailPlaceholder">
+
+      <label data-i18n="password">Password</label>
+      <input id="password" type="password" required placeholder="Enter your password" data-i18n-placeholder="passwordPlaceholder">
+
+      <p id="loginMessage" class="message"></p>
+      <button class="primary-btn full-btn" type="submit" data-i18n="signIn">Sign In</button>
+      <small class="demo-note" data-i18n="demoLogin">Demo frontend login</small>
+    </form>
+  </div>
+</section>
+
+<!-- APPLICATION -->
+<div id="appPage" class="app hidden">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">✦</div>
+      <div><h2>TeachMate AI</h2><small data-i18n="teacherWorkspace">Teacher Workspace</small></div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="avatar" id="sidebarAvatar">T</div>
+      <div><strong id="sidebarUser">Teacher</strong><small data-i18n="teacherAccount">Teacher Account</small></div>
+    </div>
+
+    <p class="menu-heading" data-i18n="mainMenu">MAIN MENU</p>
+    <nav class="sidebar-nav">
+      <a href="#dashboard" class="nav-link active" data-section="dashboard"><span>🏠</span><span data-i18n="dashboard">Dashboard</span></a>
+      <a href="#lessonPlanner" class="nav-link" data-section="lessonPlanner"><span>📚</span><span data-i18n="lessonPlanner">Lesson Planner</span></a>
+      <a href="#presentationMaker" class="nav-link" data-section="presentationMaker"><span>📊</span><span data-i18n="presentationMaker">Presentation Maker</span></a>
+      <a href="#activities" class="nav-link" data-section="activities"><span>🎯</span><span data-i18n="activities">Learning Activities</span></a>
+      <a href="#assessments" class="nav-link" data-section="assessments"><span>📝</span><span data-i18n="assessments">Assessments</span></a>
+      <a href="#askAI" class="nav-link" data-section="askAI"><span>🤖</span><span data-i18n="askAI">Ask TeachMate AI</span></a>
+      <a href="#pdfResources" class="nav-link" data-section="pdfResources"><span>📄</span><span data-i18n="pdfResources">PDF to Slides</span></a>
+    </nav>
+
+    <p class="menu-heading" data-i18n="preferences">PREFERENCES</p>
+    <nav class="sidebar-nav">
+      <a href="#settings" class="nav-link" data-section="settings"><span>⚙️</span><span data-i18n="settings">Settings</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button id="logoutBtn" class="logout-btn">↪ <span data-i18n="logout">Logout</span></button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h3 data-i18n="workspace">My Workspace</h3>
+        <small data-i18n="workspaceSubtitle">Your teaching assistant dashboard</small>
+      </div>
+      <div class="topbar-right">
+        <select data-language-select class="language-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="hi">हिंदी</option>
+        </select>
+        <div class="avatar" id="topAvatar">T</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page-section">
+      <div class="welcome-banner">
+        <div>
+          <span class="welcome-label" data-i18n="welcomeLabel">TEACHER DASHBOARD</span>
+          <h1><span data-i18n="welcome">Welcome back</span>, <span id="welcomeUser">Teacher</span>! 👋</h1>
+          <p data-i18n="welcomeText">Let's make learning more engaging and effective.</p>
+          <a href="#lessonPlanner" class="primary-btn hero-btn" data-i18n="startPlanning">Start Planning →</a>
+        </div>
+        <div class="welcome-art">📚</div>
+      </div>
+
+      <div class="section-heading">
+        <div><h2 data-i18n="overview">Your Overview</h2><p data-i18n="overviewSubtitle">Track your teaching activities</p></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card purple"><span>📚</span><p data-i18n="totalLessons">Total Lessons</p><h2 id="lessonCount">0</h2></div>
+        <div class="stat-card blue"><span>📊</span><p data-i18n="presentations">Presentations</p><h2 id="presentationCount">0</h2></div>
+        <div class="stat-card orange"><span>📝</span><p data-i18n="totalAssessments">Assessments</p><h2 id="assessmentCount">0</h2></div>
+        <div class="stat-card green"><span>🎯</span><p data-i18n="totalActivities">Activities</p><h2 id="activityCount">0</h2></div>
+      </div>
+
+      <div class="section-heading">
+        <div><h2 data-i18n="quickTools">Quick Tools</h2><p data-i18n="quickToolsSubtitle">Choose what you want to create</p></div>
+      </div>
+
+      <div class="tools-grid">
+        <a href="#lessonPlanner" class="tool-card"><div class="tool-icon purple-icon">📚</div><h3 data-i18n="lessonPlanner">Lesson Planner</h3><p data-i18n="lessonCardDescription">Create structured lesson plans.</p><span data-i18n="openTool">Open Tool →</span></a>
+        <a href="#presentationMaker" class="tool-card"><div class="tool-icon blue-icon">📊</div><h3 data-i18n="presentationMaker">Presentation Maker</h3><p data-i18n="pptCardDescription">Prepare classroom presentations.</p><span data-i18n="openTool">Open Tool →</span></a>
+        <a href="#activities" class="tool-card"><div class="tool-icon orange-icon">🎯</div><h3 data-i18n="activities">Learning Activities</h3><p data-i18n="activityCardDescription">Create interactive activities.</p><span data-i18n="openTool">Open Tool →</span></a>
+        <a href="#assessments" class="tool-card"><div class="tool-icon green-icon">📝</div><h3 data-i18n="assessments">Assessments</h3><p data-i18n="assessmentCardDescription">Prepare student assessments.</p><span data-i18n="openTool">Open Tool →</span></a>
+      </div>
+
+      <div class="section-heading"><h2 data-i18n="recentWork">Recent Work</h2></div>
+      <div id="recentList" class="recent-list"><p data-i18n="noRecent">No recent work yet.</p></div>
+    </section>
+
+    <!-- LESSON PLANNER -->
+    <section id="lessonPlanner" class="page-section hidden">
+      <div class="page-heading"><span class="heading-icon">📚</span><div><h1 data-i18n="lessonPlanner">Lesson Planner</h1><p data-i18n="lessonDescription">Create an organized lesson plan for your classroom.</p></div></div>
+      <form id="lessonForm" class="form-card">
+        <h2 data-i18n="lessonDetails">Lesson Details</h2>
+        <div class="form-grid">
+          <label><span data-i18n="subject">Subject</span><select name="subject" required>
+            <option value="" data-i18n="selectSubject">Select Subject</option>
+            <option value="Mathematics" data-i18n="mathematics">Mathematics</option>
+            <option value="Science" data-i18n="science">Science</option>
+            <option value="English" data-i18n="english">English</option>
+            <option value="Social Science" data-i18n="socialScience">Social Science</option>
+            <option value="Computer Science" data-i18n="computerScience">Computer Science</option>
+          </select></label>
+          <label><span data-i18n="grade">Class / Grade</span><select name="grade" required>
+            <option value="" data-i18n="selectGrade">Select Class</option>
+            <option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+          </select></label>
+          <label><span data-i18n="topic">Topic</span><input name="topic" required data-i18n-placeholder="enterTopic" placeholder="Enter topic"></label>
+          <label><span data-i18n="duration">Duration</span><select name="duration">
+            <option value="30" data-i18n="minutes30">30 Minutes</option><option value="45" data-i18n="minutes45">45 Minutes</option><option value="60" data-i18n="minutes60">60 Minutes</option>
+          </select></label>
+          <label><span data-i18n="teachingMethod">Teaching Method</span><select name="method">
+            <option value="Activity Based" data-i18n="activityBased">Activity Based Learning</option><option value="Discussion" data-i18n="discussion">Discussion</option><option value="Demonstration" data-i18n="demonstration">Demonstration</option><option value="Project Based" data-i18n="projectBased">Project Based Learning</option>
+          </select></label>
+          <label><span data-i18n="objectives">Learning Objectives</span><textarea name="objectives" data-i18n-placeholder="enterObjectives" placeholder="Enter learning objectives"></textarea></label>
+        </div>
+        <button type="submit" class="primary-btn" data-i18n="generateLesson">Generate Lesson Plan</button>
+      </form>
+      <div id="lessonResult" class="result-card hidden"></div>
+    </section>
+
+    <!-- PRESENTATION MAKER -->
+    <section id="presentationMaker" class="page-section hidden">
+      <div class="page-heading"><span class="heading-icon">📊</span><div><h1 data-i18n="presentationMaker">Presentation Maker</h1><p data-i18n="pptDescription">Create engaging classroom presentations.</p></div></div>
+      <form id="pptForm" class="form-card">
+        <h2 data-i18n="pptDetails">Presentation Details</h2>
+        <div class="form-grid">
+          <label><span data-i18n="topic">Topic</span><input name="topic" required data-i18n-placeholder="enterTopic" placeholder="Enter topic"></label>
+          <label><span data-i18n="subject">Subject</span><select name="subject">
+            <option value="Mathematics" data-i18n="mathematics">Mathematics</option><option value="Science" data-i18n="science">Science</option><option value="English" data-i18n="english">English</option><option value="Social Science" data-i18n="socialScience">Social Science</option>
+          </select></label>
+          <label><span data-i18n="grade">Class / Grade</span><select name="grade"><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option></select></label>
+          <label><span data-i18n="slideCount">Number of Slides</span><select name="slides"><option>5</option><option>8</option><option>10</option><option>15</option><option>20</option></select></label>
+          <label><span data-i18n="presentationStyle">Presentation Style</span><select name="style"><option value="Simple" data-i18n="simple">Simple</option><option value="Creative" data-i18n="creative">Creative</option><option value="Professional" data-i18n="professional">Professional</option></select></label>
+          <label><span data-i18n="outputLanguage">Content Language</span><select name="contentLanguage" class="content-language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिंदी</option></select></label>
+        </div>
+        <button type="submit" class="primary-btn" data-i18n="generateSlides">Generate Presentation</button>
+      </form>
+      <div id="pptResult" class="result-card hidden"></div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section id="activities" class="page-section hidden">
+      <div class="page-heading"><span class="heading-icon">🎯</span><div><h1 data-i18n="activities">Learning Activities</h1><p data-i18n="activityDescription">Create fun and interactive learning activities.</p></div></div>
+      <form id="activityForm" class="form-card">
+        <h2 data-i18n="activityDetails">Activity Details</h2>
+        <div class="form-grid">
+          <label><span data-i18n="topic">Topic</span><input name="topic" required data-i18n-placeholder="enterTopic" placeholder="Enter topic"></label>
+          <label><span data-i18n="grade">Class / Grade</span><select name="grade"><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
+          <label><span data-i18n="activityType">Activity Type</span><select name="activityType"><option value="Group Activity" data-i18n="groupActivity">Group Activity</option><option value="Individual Activity" data-i18n="individualActivity">Individual Activity</option><option value="Quiz" data-i18n="quiz">Quiz</option><option value="Worksheet" data-i18n="worksheet">Worksheet</option></select></label>
+          <label><span data-i18n="difficulty">Difficulty Level</span><select name="difficulty"><option value="Easy" data-i18n="easy">Easy</option><option value="Medium" data-i18n="medium">Medium</option><option value="Hard" data-i18n="hard">Hard</option></select></label>
+          <label><span data-i18n="duration">Duration</span><select name="duration"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option></select></label>
+        </div>
+        <button type="submit" class="primary-btn" data-i18n="generateActivity">Generate Activity</button>
+      </form>
+      <div id="activityResult" class="result-card hidden"></div>
+    </section>
+
+    <!-- ASSESSMENTS -->
+    <section id="assessments" class="page-section hidden">
+      <div class="page-heading"><span class="heading-icon">📝</span><div><h1 data-i18n="assessments">Assessments</h1><p data-i18n="assessmentDescription">Prepare assessments to evaluate student learning.</p></div></div>
+      <form id="assessmentForm" class="form-card">
+        <h2 data-i18n="assessmentDetails">Assessment Details</h2>
+        <div class="form-grid">
+          <label><span data-i18n="subject">Subject</span><select name="subject"><option value="Mathematics" data-i18n="mathematics">Mathematics</option><option value="Science" data-i18n="science">Science</option><option value="English" data-i18n="english">English</option><option value="Social Science" data-i18n="socialScience">Social Science</option></select></label>
+          <label><span data-i18n="grade">Class / Grade</span><select name="grade"><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
+          <label><span data-i18n="topic">Topic</span><input name="topic" required data-i18n-placeholder="enterTopic" placeholder="Enter topic"></label>
+          <label><span data-i18n="questionCount">Number of Questions</span><select name="questions"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select></label>
+          <label><span data-i18n="assessmentType">Assessment Type</span><select name="type"><option value="Multiple Choice" data-i18n="multipleChoice">Multiple Choice</option><option value="Short Answer" data-i18n="shortAnswer">Short Answer</option><option value="True False" data-i18n="trueFalse">True / False</option></select></label>
+          <label><span data-i18n="outputLanguage">Content Language</span><select name="contentLanguage" class="content-language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिंदी</option></select></label>
+        </div>
+        <button type="submit" class="primary-btn" data-i18n="generateAssessment">Generate Assessment</button>
+      </form>
+      <div id="assessmentResult" class="result-card hidden"></div>
+    </section>
+
+    <!-- CHATBOT -->
+    <section id="askAI" class="page-section hidden">
+      <div class="page-heading"><span class="heading-icon">🤖</span><div><h1 data-i18n="askAI">Ask TeachMate AI</h1><p data-i18n="chatDescription">Your AI teaching assistant is ready to help.</p></div></div>
+      <div class="chat-card">
+        <div class="chat-header"><div class="bot-avatar">🤖</div><div><h3>TeachMate AI</h3><span class="online-status" data-i18n="online">● Online</span></div></div>
+        <div id="chatMessages" class="chat-messages">
+          <div class="message-bubble bot-message" data-i18n="chatWelcome">Hello! I am TeachMate AI. How can I help you today?</div>
+        </div>
+        <form id="chatForm" class="chat-input-area">
+          <input id="chatInput" required data-i18n-placeholder="askQuestion" placeholder="Ask your teaching question...">
+          <button type="submit" class="primary-btn" data-i18n="send">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PDF UPLOAD -->
+    <section id="pdfResources" class="page-section hidden">
+      <div class="page-heading"><span class="heading-icon">📄</span><div><h1 data-i18n="pdfResources">PDF to Slides</h1><p data-i18n="pdfDescription">Upload a PDF and turn it into classroom slides.</p></div></div>
+      <form id="pdfForm" class="form-card">
+        <h2 data-i18n="uploadPDF">Upload PDF</h2>
+        <div class="upload-area">
+          <div class="upload-icon">📁</div>
+          <h3 data-i18n="dropPDF">Choose your PDF file</h3>
+          <p data-i18n="pdfLimit">PDF files only, maximum 10 MB</p>
+          <input type="file" id="pdfFile" accept=".pdf,application/pdf" required>
+          <p id="fileName" class="file-name"></p>
+        </div>
+        <div class="form-grid">
+          <label><span data-i18n="slideCount">Number of Slides</span><select name="slides"><option>5</option><option>8</option><option>10</option><option>15</option></select></label>
+          <label><span data-i18n="outputLanguage">Content Language</span><select name="contentLanguage" class="content-language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिंदी</option></select></label>
+        </div>
+        <button type="submit" class="primary-btn" data-i18n="convertPDF">Convert PDF to Slides</button>
+      </form>
+      <div id="pdfResult" class="result-card hidden"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="page-section hidden">
+      <div class="page-heading"><span class="heading-icon">⚙️</span><div><h1 data-i18n="settings">Settings</h1><p data-i18n="settingsDescription">Customize your TeachMate AI experience.</p></div></div>
+      <div class="form-card settings-card">
+        <h2 data-i18n="languageSettings">Language Settings</h2>
+        <p data-i18n="languageHelp">Choose your preferred application language.</p>
+        <label><span data-i18n="language">Select Language</span>
+          <select id="settingsLanguage" data-language-select>
+            <option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिंदी</option>
+          </select>
+        </label>
+        <p id="languageMessage" class="success-message"></p>
+      </div>
+      <div class="form-card settings-card">
+        <h2 data-i18n="profileSettings">Profile Settings</h2>
+        <label><span data-i18n="displayName">Teacher Name</span><input id="teacherName" placeholder="Teacher"></label>
+        <button type="button" id="saveProfile" class="primary-btn" data-i18n="saveSettings">Save Settings</button>
+      </div>
+    </section>
+
+    <footer class="footer"><span>✦ TeachMate AI</span> · <span data-i18n="footerText">Smart Teaching Assistant</span></footer>
+  </main>
+</div>
+
+<script src="js/translations.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
