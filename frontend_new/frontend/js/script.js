@@ -108,7 +108,16 @@ loginForm.addEventListener("submit", event => {
   localStorage.setItem("teachmateTeacher", teacher);
   showApplication();
 });
+// Demo frontend login shortcut
+const demoLogin = document.querySelector(".demo-note");
 
+demoLogin.addEventListener("click", () => {
+    document.getElementById("email").value = "teacher@teachmate.ai";
+    document.getElementById("password").value = "demo123";
+    loginForm.requestSubmit();
+});
+
+demoLogin.style.cursor = "pointer";
 function showApplication() {
   document.getElementById("loginPage").classList.add("hidden");
   document.getElementById("appPage").classList.remove("hidden");
